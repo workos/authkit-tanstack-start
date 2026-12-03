@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.2](https://github.com/workos/authkit-tanstack-start/compare/v0.12.1...v0.12.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **deps:** bump @workos/authkit-session to ^0.9.2 ([#142](https://github.com/workos/authkit-tanstack-start/issues/142)) ([0d887a2](https://github.com/workos/authkit-tanstack-start/commit/0d887a20fc2af241865f014c6d39ebfc468d0a14))
+
 ## [0.12.1](https://github.com/workos/authkit-tanstack-start/compare/v0.12.0...v0.12.1) (2026-11-12)
 
 

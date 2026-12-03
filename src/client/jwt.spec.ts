@@ -14,6 +14,20 @@ describe('decodeJwt', () => {
     expect(result.payload.sub).toBe('user_123');
   });
 
+  it('decodes non-ASCII claims as UTF-8', () => {
+    const encode = (value: unknown) =>
+      btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(value))))
+        .replace(/\+/g, '-')
+        .replace(/\//g, '_')
+        .replace(/=+$/, '');
+    const token = `${encode({ alg: 'HS256', typ: 'JWT' })}.${encode({ sub: 'user_123', name: 'José Muñoz 日本語 🚀' })}.signature`;
+
+    const result = decodeJwt<{ name: string }>(token);
+
+    expect(result.payload.sub).toBe('user_123');
+    expect(result.payload.name).toBe('José Muñoz 日本語 🚀');
+  });
+
   it('throws error for invalid JWT format', () => {
     expect(() => decodeJwt('invalid')).toThrow('Invalid JWT format');
   });

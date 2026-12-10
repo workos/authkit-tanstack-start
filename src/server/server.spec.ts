@@ -353,6 +353,29 @@ describe('handleCallbackRoute', () => {
       expect(callbackErrorLogs[0]![1]).toBe(originalError);
     });
 
+    it('keeps sensitive WorkOS response data out of the log', async () => {
+      const apiError = Object.assign(new Error('The user must choose an organization.'), {
+        code: 'organization_selection_required',
+        requestID: 'req_123',
+        pendingAuthenticationToken: 'pending-secret',
+        rawData: { pending_authentication_token: 'pending-secret', user: { email: 'jane@example.com' } },
+      });
+      mockHandleCallback.mockRejectedValue(apiError);
+      const onError = vi.fn((_: { error?: unknown }) => new Response('custom', { status: 418 }));
+      const request = new Request(
+        `http://example.com/callback?code=auth_123&state=${encodeURIComponent(SEALED_STATE)}`,
+      );
+
+      await handleCallbackRoute({ onError })({ request });
+
+      const logged = JSON.stringify(consoleErrorSpy.mock.calls);
+      expect(logged).not.toContain('pending-secret');
+      expect(logged).not.toContain('jane@example.com');
+      expect(logged).toContain('organization_selection_required');
+      expect(logged).toContain('req_123');
+      expect(onError.mock.calls[0]![0].error).toBe(apiError);
+    });
+
     it.each<{ label: string; arrange: () => Request; options?: HandleCallbackOptions }>([
       {
         label: 'missing code',

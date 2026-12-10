@@ -153,6 +153,20 @@ async function handleCallbackInternal(request: Request, options: HandleCallbackO
   }
 }
 
+/**
+ * WorkOS API exceptions carry the raw response body, which can include the
+ * user's email and a pending authentication token. Keep those out of the logs.
+ */
+function toLoggableError(error: unknown): unknown {
+  if (!(error instanceof Error) || !('rawData' in error)) return error;
+  const { name, message, stack, status, code, requestID } = error as Error & {
+    status?: number;
+    code?: string;
+    requestID?: string;
+  };
+  return { name, message, status, code, requestID, stack };
+}
+
 async function errorResponse(
   error: unknown,
   request: Request,
@@ -161,7 +175,7 @@ async function errorResponse(
   state: string | null,
   defaultStatus: number,
 ): Promise<Response> {
-  console.error('[authkit-tanstack-react-start] OAuth callback failed:', error);
+  console.error('[authkit-tanstack-react-start] OAuth callback failed:', toLoggableError(error));
 
   // Only the error path needs delete-cookie headers, so skip the
   // clearPendingVerifier round-trip on the happy path.

@@ -84,7 +84,10 @@ export type TokenClaims<T> = Partial<JWTPayload & T>;
 function decodeBase64Url(input: string): string {
   const base64 = input.replace(/-/g, '+').replace(/_/g, '/');
   const padding = '='.repeat((4 - (base64.length % 4)) % 4);
-  return atob(base64 + padding);
+  // atob() yields one character per byte, so the bytes must be decoded as UTF-8
+  // to preserve non-ASCII claims.
+  const bytes = Uint8Array.from(atob(base64 + padding), (char) => char.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
 }
 
 /**

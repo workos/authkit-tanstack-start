@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.12.2](https://github.com/workos/authkit-tanstack-start/compare/v0.12.1...v0.12.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* **client:** decode JWT claims as UTF-8 ([#141](https://github.com/workos/authkit-tanstack-start/issues/141)) ([ab820fe](https://github.com/workos/authkit-tanstack-start/commit/ab820feab11f816331613dcf4164a0ba71104164))
+* **deps:** bump @workos/authkit-session to ^0.9.2 ([#142](https://github.com/workos/authkit-tanstack-start/issues/142)) ([0d887a2](https://github.com/workos/authkit-tanstack-start/commit/0d887a20fc2af241865f014c6d39ebfc468d0a14))
+* **deps:** bump @workos/authkit-session to ^0.9.3 ([#152](https://github.com/workos/authkit-tanstack-start/issues/152)) ([1bd9983](https://github.com/workos/authkit-tanstack-start/commit/1bd9983f5a6980bbb3c51e4cd508b7d8ee3d2890))
+
 ## [0.12.1](https://github.com/workos/authkit-tanstack-start/compare/v0.12.0...v0.12.1) (2026-11-12)
 
 

@@ -211,10 +211,11 @@ function buildRedirectUrl(originalUrl: URL, returnPathname: string): URL {
   url.searchParams.delete('code');
   url.searchParams.delete('state');
 
-  if (returnPathname.includes('?')) {
+  if (returnPathname.includes('?') || returnPathname.includes('#')) {
     const targetUrl = new URL(returnPathname, url.origin);
     url.pathname = targetUrl.pathname;
     targetUrl.searchParams.forEach((value, key) => url.searchParams.set(key, value));
+    url.hash = targetUrl.hash;
   } else {
     url.pathname = returnPathname;
   }

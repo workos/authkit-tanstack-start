@@ -121,6 +121,18 @@ describe('handleCallbackRoute', () => {
       expect(response.headers.get('Location')).toBe('http://example.com/search?q=test&page=2');
     });
 
+    it.each(['/docs#intro', '/search?q=test#results'])(
+      'keeps the #fragment of returnPathname %s',
+      async (returnPathname) => {
+        const request = new Request('http://example.com/callback?code=auth_123&state=s');
+        mockHandleCallback.mockResolvedValue(successResult({ returnPathname }));
+
+        const response = await handleCallbackRoute()({ request });
+
+        expect(response.headers.get('Location')).toBe(`http://example.com${returnPathname}`);
+      },
+    );
+
     it('defaults to / when result.returnPathname is empty', async () => {
       const request = new Request('http://example.com/callback?code=auth_123');
       mockHandleCallback.mockResolvedValue(successResult({ returnPathname: undefined }));
